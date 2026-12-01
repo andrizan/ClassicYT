@@ -49,6 +49,16 @@ function output(values) {
 const decodeEntities = text => text
 	.replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&');
 
+/* Removes tags until none are left, so nested or broken markup can't leave one behind. */
+function stripTags(text) {
+	let previous;
+	do {
+		previous = text;
+		text = text.replace(/<[^>]*>/g, '');
+	} while (text !== previous);
+	return text;
+}
+
 /* The <li> items of the version's entry in changelog.html, as plain text. */
 function releaseNotes(version) {
 	const html = readFileSync('changelog.html', 'utf8');
@@ -57,8 +67,10 @@ function releaseNotes(version) {
 	if (start < 0) throw new Error(`changelog.html has no entry for ${version}`);
 	const end = html.indexOf('<div class="update">', start + marker.length);
 	const block = html.slice(start, end < 0 ? undefined : end);
+	//release notes are plain text: decoded entities (&lt; ...) must not turn back into markup either, so drop any "<"
+	//(a lone ">" can't open a tag and is used in item text, e.g. "Hide features > Clip")
 	const items = [...block.matchAll(/<li>([\s\S]*?)<\/li>/g)]
-		.map(match => decodeEntities(match[1].replace(/<[^>]+>/g, '')).replace(/\s+/g, ' ').trim())
+		.map(match => decodeEntities(stripTags(match[1])).replace(/</g, '').replace(/\s+/g, ' ').trim())
 		.filter(Boolean);
 	if (items.length === 0) throw new Error(`the changelog entry for ${version} has no items`);
 	return items.map(item => `• ${item}`).join('\n');
