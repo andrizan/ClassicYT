@@ -91,6 +91,16 @@
               "strict_min_version": "142.0"
             }
           }
+        },
+        {
+          "version": "3.16.3",
+          "update_link": "https://github.com/andrizan/ClassicYT/releases/download/v3.16.3/classicyt-3.16.3.xpi",
+          "update_hash": "sha256:c67378117779e959889c6cfc58105d80004e93da280556177debbc011b95c37b",
+          "applications": {
+            "gecko": {
+              "strict_min_version": "142.0"
+            }
+          }
         }
       ]
     }
