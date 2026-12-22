@@ -708,6 +708,15 @@ function expandSidebarSections() {
 	}
 }
 
+/* The newer sidebar's sections can be collapsed as a whole; each is only opened once, so the user can still close it. */
+function openSidebarSections() {
+	document.querySelectorAll('#guide-renderer ytd-guide-collapsible-section-entry-renderer').forEach(section => {
+		if (expandedSections.has(section)) return;
+		expandedSections.add(section);
+		if (!section.hasAttribute('is-expanded')) section.querySelector('#expander-collapser-button')?.click();
+	});
+}
+
 function redirectShorts() {
 	const currentLocation = window.location.href;
 	const redirectLocation = currentLocation.replace('/shorts/', '/watch?v=');
@@ -782,6 +791,7 @@ function main() {
 	}
 	if (reduxSettings.autoExpandSidebarSections) {
 		waitForElement('#section-items > ytd-guide-collapsible-entry-renderer #expander-item', expandSidebarSections);
+		waitForElement('#guide-renderer ytd-guide-collapsible-section-entry-renderer #expander-collapser-button', openSidebarSections);
 	}
 	if (reduxSettings.redirectShorts && pageLocation === PAGE_LOCATION.Shorts) {
 		redirectShorts();

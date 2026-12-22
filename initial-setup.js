@@ -508,6 +508,51 @@ function addCustomStyles() {
 			font-size: min(11px, calc((90 / var(--ytd-rich-grid-items-per-row)) * 1px)) !important;
 			line-height: 1.3em !important;
 		}
+		/*VIDEO DETAILS: YouTube replaced "Channel" and "10K views • 2h ago" by one line with an icon, "Channel (icon) 10K 2h ago".
+		The unit is only left in the label. In other languages the icon stays, since the number means nothing without it*/
+		yt-lockup-metadata-view-model .ytContentMetadataViewModelDelimiter::before,
+		yt-page-header-view-model .ytContentMetadataViewModelDelimiter::before {
+			content: "•";
+		}
+		yt-lockup-metadata-view-model .ytContentMetadataViewModelDelimiter:has(+ .ytContentMetadataViewModelLeadingIcon),
+		:is([page-subtype="home"], [page-subtype="subscriptions"]) yt-lockup-metadata-view-model .ytContentMetadataViewModelMetadataRow:not(:has(> .ytContentMetadataViewModelLeadingIcon, > .ytContentMetadataViewModelMetadataTextLastPart a)) > .ytContentMetadataViewModelDelimiter {
+			flex-basis: 100%;
+			height: 0;
+			margin: 0;
+			overflow: hidden;
+		}
+		yt-lockup-metadata-view-model .ytContentMetadataViewModelLeadingIcon:has(+ :is([aria-label$=" views"], [aria-label$=" view"], [aria-label$=" x ditonton"])) {
+			display: none;
+		}
+		yt-lockup-metadata-view-model .ytContentMetadataViewModelLeadingIcon + [aria-label$=" views"]::after {
+			content: " views";
+		}
+		yt-lockup-metadata-view-model .ytContentMetadataViewModelLeadingIcon + [aria-label$=" view"]::after {
+			content: " view";
+		}
+		yt-lockup-metadata-view-model .ytContentMetadataViewModelLeadingIcon + [aria-label$=" x ditonton"]::after {
+			content: " x ditonton";
+		}
+		/*cut off long channel names, with room for the badge that may follow*/
+		yt-lockup-metadata-view-model .ytContentMetadataViewModelMetadataText {
+			max-width: 100%;
+			overflow: hidden;
+		}
+		yt-lockup-metadata-view-model .ytContentMetadataViewModelMetadataText:has(+ .ytContentMetadataViewModelIcon) {
+			max-width: calc(100% - 20px);
+		}
+		/*the channel header has room for the whole label*/
+		yt-page-header-view-model .ytContentMetadataViewModelLeadingIcon:has(+ [aria-label]),
+		yt-page-header-view-model .ytContentMetadataViewModelLeadingIcon + [aria-label] > * {
+			display: none;
+		}
+		yt-page-header-view-model .ytContentMetadataViewModelLeadingIcon + [aria-label] {
+			font-size: 0 !important;
+		}
+		yt-page-header-view-model .ytContentMetadataViewModelLeadingIcon + [aria-label]::after {
+			content: attr(aria-label);
+			font-size: 1.4rem;
+		}
 		ytd-two-column-browse-results-renderer[page-subtype="subscriptions"] {
 			margin-top: 12px !important;
 		}
@@ -526,7 +571,8 @@ function addCustomStyles() {
 		}
 		[page-subtype="subscriptions"] #contents.ytd-rich-grid-renderer {
 			padding-top: 0px !important;
-			padding-left: 32px !important;
+			padding-left: 16px !important;
+			padding-right: 16px !important;
 		}
 		[page-subtype="home"] #contents.ytd-rich-grid-renderer,
 		[page-subtype="subscriptions"] #contents.ytd-section-list-renderer,
@@ -547,7 +593,8 @@ function addCustomStyles() {
 		}
 		[page-subtype="home"] #contents.ytd-rich-grid-renderer {
 			margin-top: 12px !important;
-			padding-left: 32px !important;
+			padding-left: 16px !important;
+			padding-right: 16px !important;
 		}
 		html[dark] #contents.ytd-rich-grid-renderer, html[dark] #contents.ytd-section-list-renderer {
 			background: #222222 !important;
@@ -1165,7 +1212,8 @@ function addCustomStyles() {
 		}
 		yt-formatted-string#guide-section-title.ytd-guide-section-renderer,
 		yt-formatted-string#guide-section-title.ytd-guide-section-renderer a,
-		ytd-guide-entry-renderer[is-header] .title.ytd-guide-entry-renderer {
+		ytd-guide-renderer ytd-guide-entry-renderer[is-header]:not([active]) .title.ytd-guide-entry-renderer,
+		ytd-guide-renderer #header-entry:not([active]) .title.ytd-guide-entry-renderer {
 			color: #cc181e !important;
 		}
 		ytd-mini-guide-entry-renderer[active] .guide-icon.ytd-mini-guide-entry-renderer, ytd-mini-guide-entry-renderer[active] .title.ytd-mini-guide-entry-renderer {

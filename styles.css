@@ -130,12 +130,27 @@ ytd-guide-section-renderer {
 }
 #guide-section-title.ytd-guide-section-renderer,
 #guide-section-title.ytd-guide-section-renderer a,
-ytd-guide-entry-renderer[is-header] .title.ytd-guide-entry-renderer {
+ytd-guide-entry-renderer[is-header] .title.ytd-guide-entry-renderer,
+#header-entry:not([active]) .title.ytd-guide-entry-renderer {
     color:#F00 !important;
     text-transform: uppercase;
     font-size: 1.4rem !important;
 }
-ytd-guide-entry-renderer[is-header] .title.ytd-guide-entry-renderer + [icon="chevron_right"] {
+ytd-guide-entry-renderer[is-header] .title.ytd-guide-entry-renderer + [icon="chevron_right"],
+#header-entry .guide-icon.ytd-guide-entry-renderer {
+    display: none !important;
+}
+/* 2026 sidebar: the sections are collapsible entries of a single list, drawn as a tree */
+ytd-guide-collapsible-section-entry-renderer {
+    margin-top: 8px;
+    padding-top: 6px;
+    border-top: 1px solid var(--redux-box-shadow);
+}
+#section-items.ytd-guide-collapsible-section-entry-renderer {
+    margin-left: 0 !important;
+    padding-left: 0 !important;
+}
+#section-items.ytd-guide-collapsible-section-entry-renderer::before {
     display: none !important;
 }
 .guide-icon.ytd-guide-entry-renderer {
